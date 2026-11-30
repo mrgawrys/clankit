@@ -153,7 +153,7 @@ Template: [implementer-prompt.md](implementer-prompt.md)
 
 **Handle the return:**
 
-- **DONE** → go straight to Final review. It is the review.
+- **DONE** → Simplify, then Final review. Nothing else stands between them.
 - **DONE_WITH_CONCERNS** → read the concerns first. If they are about
   correctness or scope, address them before review. If they are observations,
   note them and carry them into the final review.
@@ -196,6 +196,29 @@ through blockers.
 A decision the plan leaves open is not yours to settle quietly either. When
 one of the `advisor` skill's own-call triggers holds, ask the advisor before
 you build on the choice.
+
+## Simplify
+
+Delegated builds only. Inline work was shaped diff by diff by the user who
+approved it, and ends with `code-review`.
+
+Once every builder is done, before the final review, invoke the `simplify`
+skill yourself, scoped to the branch: pass it "the changes in BASE..HEAD".
+Nobody watched the builder write this code; cleanup it does here is cleanup
+the reviewers don't spend findings on and a fix wave doesn't rebuild context
+for.
+
+- **You run it, not the builder.** It may dispatch agents of its own, and a
+  builder spawns none.
+- **No such skill in this harness** → skip the step and say so in the final
+  report.
+- **It changed something** → run the full suite. Green: commit the cleanup as
+  one commit. Red: `git stash push -u -m "simplify: broke tests"`, name the
+  stash in the final report, and review the build as the builder left it. A
+  cleanup that breaks tests is not worth a fix wave.
+
+BASE does not move: the review covers the builder's commits and the cleanup
+together.
 
 ## Final review
 

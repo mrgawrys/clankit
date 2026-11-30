@@ -102,7 +102,8 @@ user learns where their judgment was substituted, and where to intervene.
 ### Phase 2 · Build and review (orchestrator, via `executing-plans`)
 - Run the plan through the `executing-plans` skill, **delegated, with gates:
   none**. That gives you, without asking anyone: one implementer building the
-  whole plan, the two-axis final review of the finished branch, the fix wave,
+  whole plan, a `simplify` cleanup pass, the two-axis final review of the
+  finished branch, the fix wave,
   and the adjudication of whatever the fix wave leaves open.
 - Do not re-implement any of that here. `executing-plans` owns the build and its
   review; this skill owns the envelope around it — worktree, plan, PR, and the
