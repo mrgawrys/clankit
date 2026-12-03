@@ -169,6 +169,10 @@ tops.
   is actually new versus borrowed. The prose carries the PR; images support it.
 - **Optionally:** what to look at in particular; what this PR is *not*
   (deferred, out of scope, known gaps); related PRs, docs, tickets.
+- **Nothing GitHub already shows.** Stacked on another PR: the base branch
+  says so. The ticket: an id in the title or a tracker bot's comment — link it
+  only when neither carries it, and never in the TLDR. Linking PRs that aren't
+  the base (deploy order, the other repo's half) still earns its place.
 - **Never:** module-by-module change lists, function or file inventories, API
   contract dumps, or a Verification section — CI already says the tests pass.
   Verification earns a mention only when it reports real manual or usability
