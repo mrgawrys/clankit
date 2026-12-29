@@ -75,6 +75,10 @@ anyway, so detail they can regenerate from the code is noise. One screen, tops.
   actually new versus borrowed.
 - **Optionally:** what to look at in particular; what this PR is _not_
   (deferred, out of scope, known gaps); related PRs / docs / tickets.
+- **Nothing GitHub already shows.** Stacked on another PR: the base branch
+  says so. The ticket: the title's `CU-<id>` or the ClickUp bot's comment —
+  link it only when neither carries it, and never in the TLDR. Linking PRs that
+  aren't the base (deploy order, the other repo's half) still earns its place.
 - **Never:** module-by-module change lists, function or file inventories, API
   contract dumps, or a Verification section — CI already says the tests pass.
   Verification earns a mention only when it reports real manual or usability
