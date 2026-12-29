@@ -94,11 +94,8 @@ when work on it starts.
 
 | Skill | Purpose |
 |-------|---------|
-| `systematic-debugging` | For any bug or test failure, before proposing a fix |
 | `receiving-code-review` | Verify review feedback on its merits instead of implementing it on reflex |
 | `why` | "Why didn't you follow my rule?" gets an evidence-ranked causal analysis instead of an apology |
-| `writing-skills` | Creating, editing, and verifying skills |
-| `writing-clearly-and-concisely` | Strunk-style prose rules for anything humans read — adapted from [obra/the-elements-of-style](https://github.com/obra/the-elements-of-style) (public domain) |
 
 **Tools**
 
@@ -172,6 +169,3 @@ separate dotfiles repo — `claude-accounts` there sets `CLAUDE_CONFIG_DIR` on
 - **`owner/repo` shorthand clones over SSH by default.** On a machine whose SSH
   key belongs to a different account than the one hosting this repo, set
   `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` to clone over HTTPS instead.
-- The bundled `elements-of-style.md` is public domain (Strunk, 1918, via
-  Project Gutenberg), adapted from
-  [obra/the-elements-of-style](https://github.com/obra/the-elements-of-style).
