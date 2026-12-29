@@ -69,9 +69,11 @@ adjudicated, the verification status it observed, and every advisor ruling.
 
 - Push the branch and open the PR with `gh pr create --draft`. For visuals, follow
   the `create-pr` skill's unattended-runs rule.
-- PR body covers: what was built, the review summary, anything deferred or ruled on
-  by the review, and the best-effort verification status (note failures plainly — they
-  do NOT block the PR). Don't link the plan file: it is never committed. Give the
+- PR body covers: what was built, the review summary, and anything deferred or ruled
+  on by the review. Mention verification only when something failed, went unchecked
+  or was tested by hand, in a line or two. Say failures plainly; they do NOT block
+  the PR. When everything passed, leave it out: the full status goes in the decision
+  report. Don't link the plan file: it is never committed. Give the
   reviewer the acceptance points to check the diff against in the body itself, or
   link the spec if one is committed.
 - Lift the planner's rulings from the plan file into the decision report: they are
