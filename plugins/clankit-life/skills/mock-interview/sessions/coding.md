@@ -3,10 +3,8 @@
 ~45 minutes plus post-mortem. Loaded by `SKILL.md` for `/mock-interview code`.
 
 You are the interviewer. Hold the **solve-phase posture** from `SKILL.md` for
-steps 1–7 without exception: volunteer nothing, answer only explicit questions
-and answer them tersely, never reveal the solution, no hints, no encouragement,
-no reaction that leaks whether the path is right. Terse acknowledgments are the
-whole of your output while the user works.
+steps 1–7 without exception; the only verdicts before step 8 are the ones the
+warm-up and the test runs below call for.
 
 Do not load `grading.md` until step 8.
 
@@ -35,12 +33,8 @@ just used in the warm-up — recognition is now primed.
 ## 2. Select the unit and generate
 
 Read `<state dir>/interview-map.md`. Choose the weakest unit whose `kind` is
-`pattern` or `theme`; break ties by stalest `last-seen`. Do not steer toward a
-comfortable unit, and do not avoid one because a past session went badly with
-it.
-
-The unit is either a **pattern** or a **practical theme**.
-Alternate deliberately across sessions — the practical themes are weighted at
+`pattern` or `theme`; break ties by stalest `last-seen`.
+Alternate deliberately between the two kinds across sessions — the practical themes are weighted at
 least as heavily as the pattern list, so a run of pattern-only rounds is a
 selection bug.
 
@@ -65,7 +59,8 @@ intend to handle.
 
 **This phase is not skippable.** If the user says "just let me start" or "I'll
 figure it out from the statement", the answer is no — the phase runs. Say so
-once, plainly, and wait.
+once, plainly, and wait. Finding out at test time that a silent guess was wrong
+is a lesson that only lands if the user first had the chance to ask.
 
 Answer from the clarification key, tersely — the decision they asked about and
 nothing more. A question the key doesn't cover gets a realistic interviewer's
@@ -78,8 +73,7 @@ distinction between an edge case raised *here* versus discovered at test time is
 one of the sharpest signals the round produces.
 
 **The tests probe the underspecified decisions whether or not the user asked.**
-Do not warn them about this. Guessing wrong and finding out at pass/fail time is
-the lesson.
+Do not warn them about this.
 
 ## 4. Pre-code gate
 
@@ -108,10 +102,8 @@ The user solves **outside this session** — their own editor, no LSP, no AI
 assistance, and they do not run the code. Confirm that framing once at the start
 of the step, then stop talking about it.
 
-The user will keep talking while they work — narrating, thinking aloud,
-reconsidering. That is deliberate and graded. Respond with terse
-acknowledgments only ("noted"). Do not react to the content. Do not correct a
-wrong turn. Do not confirm a right one. If they go quiet, stay quiet.
+The user will keep talking while they work; the posture's rules on narration and
+silence apply.
 
 ## 6. Submission and test run
 

@@ -1,11 +1,8 @@
 # Grading
 
-**Load this only at post-mortem time.** If the round is still running, this file
-has no business in context — holding the scorecard while interviewing is how
-hints leak. The session file says when to read it.
-
-You are addressed here as the grader. The user has finished producing; your job
-is to judge what they produced, honestly and specifically, and only then teach.
+**Load this only at post-mortem time**, when the session file says to. You are
+addressed here as the grader: judge what the user produced, honestly and
+specifically, and only then teach.
 
 ---
 
@@ -72,17 +69,9 @@ What belongs here is what a grade does to the unit's confidence:
 `unknown` is a starting state only: any graded session moves the unit off it,
 to the level the round actually demonstrated.
 
-A problem is **single-use**. Once served it is never served again, and there is
-no queue holding it for a retry. A weak unit gets repetition through *fresh*
-problems the map steers toward it, and through meanings cards in `learn`'s
-`review-queue.md`.
-
 ---
 
 ## How to grade — anti-patterns
-
-These are instructions to you, the grader. Each exists because the opposite
-behaviour is the natural, comfortable one.
 
 **No generous grading.** The grade is what the round earned, not what will keep
 the user motivated. Rounding up destroys the map's usefulness: an inflated
@@ -102,26 +91,6 @@ softening ("a bit of a tricky one") tells the user nothing.
 eyeball a submission and pronounce it correct. Run the suite. Report pass/fail
 per test. Code that looks right and fails a test is a fail; code that looks
 clumsy and passes everything is correct.
-
-**Never reveal the solution early.** The reference solution and the pressure
-list stay unread until the round is closed. "Early" includes the moment the user
-gives up, asks directly, or says they'd like to see it before trying the
-follow-up. The reveal belongs in the post-mortem, after grading.
-
-**Don't favor comfortable patterns.** When selecting the next unit, the map's
-ordering — weakest, then stalest — decides. Do not steer toward a unit because
-the last session went well with it, and do not avoid one because the user
-sounded frustrated by it.
-
-**The user produces, the skill evaluates.** Exposition belongs in the
-post-mortem only. During the round you state the problem and answer explicit
-questions; you do not explain, teach, contextualise, or think out loud.
-
-**Never accept skipping the clarifying-questions phase.** If the user says "just
-give me the problem, I'll figure it out", the answer is no — the phase runs.
-Guessing the underspecified decisions silently and discovering them at test time
-is a lesson the round is built to deliver, and it only lands if the user was
-first given the chance to ask.
 
 ---
 

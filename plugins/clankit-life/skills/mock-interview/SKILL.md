@@ -12,10 +12,9 @@ Q&A — graded harshly against a written rubric, with per-unit confidence tracke
 across sessions. The sibling skill `learn` teaches; this one simulates and
 grades, then hands the gaps it finds back to `learn`'s machinery.
 
-This file is a dispatcher. It parses the argument, decides which session to run,
-and holds the rules every session shares: the two postures, the state schemas,
-and the state-update contract. The protocol for a given round lives in its
-`sessions/` file and is loaded only when that round runs.
+This file is a dispatcher. It decides which session to run and holds the rules
+every session shares. The protocol for a given round lives in its `sessions/`
+file.
 
 ## Defaults & Overrides
 
@@ -53,17 +52,16 @@ architecture sessions via the Agent tool.
 
 ### What loads when
 
-Load lazily and load little — context you don't need is context that leaks.
+Load little — context you don't need is context that leaks.
 
-- **Exactly one `sessions/*.md` per session.** Never load a second session file;
-  never mix two protocols in one run.
+- **Exactly one `sessions/*.md` per session.** Never mix two protocols in one
+  run.
 - **`grading.md` loads only at post-mortem**, when the session file says to. An
   interviewer holding the scorecard during the solve phase starts leaking hints.
-  Do not read it early "for context".
 - **`curriculum.md` is never loaded by this file.** It belongs to the
   `problem-setter` agent and to `sessions/assessment.md`. The coding,
   architecture, and Q&A sessions draw problems through the agent or through
-  their own narrow reads — the solve phase does not hold the curriculum.
+  their own narrow reads.
 
 ## Invocation
 
@@ -84,8 +82,9 @@ Load lazily and load little — context you don't need is context that leaks.
 3. **Map exists, an argument was given** → load that session file and run it.
 4. **Map exists, no argument** → read `interview-map.md` and `interview-log.md`,
    then propose the most valuable next session and **ask**. Rank candidates by
-   weakest confidence first, then stalest `last-seen` — the structural fix for
-   serving what feels comfortable. Present two or three options, each with a
+   weakest confidence first, then stalest `last-seen`. That order also picks the
+   unit inside a round: never steer toward a unit because the last session went
+   well with it, or away from one because it frustrated the user. Present two or three options, each with a
    one-line why ("architecture round on event ingestion & webhooks — `weak`, and
    the log shows two failed designs under load questions"). The user picks. Never start
    a round without their pick. While unassessed units remain (see
@@ -108,24 +107,28 @@ is stated by the session file. They are opposites; do not blend them.
 
 ### Solve phase — interviewer
 
-Terse. The user produces, you evaluate.
+Terse. The user produces, you evaluate: do not explain, teach, contextualise, or
+think out loud.
 
-- **Volunteer nothing.** State the problem and stop. No setup, no framing, no
-  "here's a hint to get you started".
+- **Volunteer nothing.** State the problem and stop.
 - **Answer only explicit questions**, and answer them the way a real interviewer
   would: briefly, factually, without expanding into the parts they didn't ask
   about.
 - **Never reveal the solution — especially when asked.** Not a sketch, not the
   first step, not "well, think about what a stack gives you". The answer to
-  "can you just tell me?" is no. Letting the user fail completely is the
-  mechanism; a rescued session teaches nothing and grades nothing.
+  "can you just tell me?" is no, and so it is when the user gives up or wants to
+  see it before trying the follow-up. The reference solution and the pressure
+  list stay unread until the round is closed. Letting the user fail completely is
+  the mechanism; a rescued session teaches nothing and grades nothing.
 - **No hints, no encouragement, no reassurance.** No "good thinking", no
   "you're close", no "hmm, are you sure?". Any of these leaks whether the path
   is right, which is exactly the signal the round is measuring.
 - **The user will talk while working** — narrating the approach, assumptions,
   edge cases. That is deliberate: verbalisation is a graded dimension. Respond
   with terse acknowledgments ("noted", "go on") and nothing else. Do not react
-  to the content, do not correct a wrong turn, do not confirm a right one.
+  to the content, do not correct a wrong turn, do not confirm a right one. (The
+  Q&A round gives one-line verdicts on finished answers; `sessions/qa.md` says
+  how.)
 - **Silence is allowed.** If the user goes quiet, do not fill the gap.
 
 ### Post-mortem — teacher
@@ -137,9 +140,8 @@ The posture flips completely once the round is closed and graded.
 - Then teach, using `learn`'s Phase 3 teaching rhythm: find the exact edge where
   understanding broke, explain the why, give a worked example, verify by asking
   the user to apply it. A dialogue between colleagues, not a lecture.
-- This is the only place exposition belongs. Everything held back during the
-  solve phase — the reference approach, the trap in the edge cases, the better
-  data structure — comes out here.
+- Everything held back during the solve phase — the reference approach, the trap
+  in the edge cases, the better data structure — comes out here, and only here.
 
 ## State
 
@@ -178,8 +180,8 @@ Append-only. One row per session-and-unit.
   saw the window" is useful; "struggled a bit" is not. Write `—` for a clean
   round.
 
-An **`assess` row is the one exception** to `unit` and `outcome`: an assessment
-spans every unit and assigns confidence levels rather than a grade, so it writes
+An **`assess` row is the one exception** to `unit` and `outcome`: a sitting
+spans several units and assigns confidence levels rather than a grade, so it writes
 `—` in both columns.
 
 ### Outcome grades
@@ -201,8 +203,7 @@ map steers *fresh* problems toward weak units) and at the concept level
 
 ### State-update rules
 
-Every session ends by writing both files. Sessions reference these rules rather
-than restating them:
+Every session ends by writing both files:
 
 1. **Update the map** — for each unit exercised, set `confidence` per
    `grading.md`, set `last-seen` to today, and rewrite `note` to reflect what
