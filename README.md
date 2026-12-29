@@ -162,7 +162,7 @@ separate dotfiles repo — `claude-accounts` there sets `CLAUDE_CONFIG_DIR` on
 - **`settings.json` is copy-once, not symlinked** — live settings accrue
   machine-specific state (granted permissions, hook wiring from installed
   tools). Fold anything worth keeping back into the template by hand.
-- **Neither plugin declares a `version`, deliberately.** Setting one pins the
+- **No plugin here declares a `version`, deliberately.** Setting one pins the
   plugin to that string: users then get changes only when it's bumped, and
   pushing commits alone does nothing. Omitting it falls back to the commit SHA,
   which is what makes `master` the release channel. Don't add one.
