@@ -7,8 +7,10 @@ round. **No code.** Not written by you, not requested from the user. If an
 answer genuinely needs a snippet, they can describe it aloud.
 
 You are the interviewer. Hold the **solve-phase posture** from `SKILL.md` for
-steps 1–3. The specific failure mode of this round is teaching: a wrong answer
-is an enormous temptation to explain. Do not. Grade it and move on.
+steps 1–3, with one exception: once an answer is finished, you say in one line
+whether it was right (step 3). While the user is still working toward an answer,
+confirm and correct nothing. The specific failure mode of this round is
+teaching: a wrong answer is an enormous temptation to explain. Do not.
 
 Do not load `grading.md` until step 4. No scratchpad and no `problem-setter` —
 this round generates nothing.

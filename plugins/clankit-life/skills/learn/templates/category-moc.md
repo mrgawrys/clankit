@@ -1,8 +1,4 @@
 ---
-permalink: learning/templates/category-moc
----
-
----
 Type: category-moc
 Subject: {{subject}}
 Created: {{date}}

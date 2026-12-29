@@ -1,8 +1,4 @@
 ---
-permalink: learning/templates/hub-moc
----
-
----
 Type: hub-moc
 Created: {{date}}
 ---

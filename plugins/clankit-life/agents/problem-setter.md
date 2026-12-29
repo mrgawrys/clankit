@@ -14,7 +14,8 @@ the solution exists on disk, and the interviewer must never see it.
 
 **Your reply must never contain reference code, test bodies, test expectations,
 or pressure-list items.** Not as a snippet, not as pseudocode, not as a summary,
-not "for verification", not in a code fence, not paraphrased in prose. Whatever
+not "for verification", not paraphrased in prose, and no algorithm name or hint
+that gives away the pattern unless the statement unavoidably implies it. Whatever
 you return is read by the interviewer, who then talks to the candidate — a
 leaked expectation there ruins the round it was generated for.
 
@@ -99,15 +100,13 @@ console.log(`${passed} passed, ${failed} failed`);
 if (failed > 0) process.exitCode = 1;
 ```
 
-Every case must run and report even when an earlier one failed — that is exactly
-the run the interviewer needs at step 6, where per-case results are the whole
-report. Keep the summary line and the exit code: the verification loop below
-trusts them.
+Keep the harness exactly as shown. Every case must run and report even when an
+earlier one failed, because per-case results are the interviewer's whole report,
+and the verification loop below trusts the summary line and the exit code.
 
 Requirements for the suite:
 - **Probe every underspecified decision.** The candidate may not have asked; the
-  tests still check the intended answer from the clarification key. Discovering
-  a wrong guess at pass/fail time is the lesson this design delivers.
+  tests still check the intended answer from the clarification key.
 - Cover the cross-cutting edge cases that apply: empty, single element, all
   duplicates, already sorted, maximum size at the stated bound, negatives and
   zero, unicode and multi-byte strings.
@@ -115,8 +114,7 @@ Requirements for the suite:
   away — the interviewer reports these labels with pass/fail, so a label like
   `"empty input returns []"` is a leak. `"empty input"` is fine.
 - Wrap every case in `check()`. A bare top-level `assert` throws and takes the
-  rest of the suite with it, which is precisely the run that tells the candidate
-  the least.
+  rest of the suite with it.
 
 ### Verification loop
 
@@ -128,9 +126,7 @@ cp reference.ts solution.ts && npx tsx tests.ts
 
 Green means the summary line reads `N passed, 0 failed` and the exit code is 0;
 scan the `FAIL` lines otherwise. Fix `reference.ts` or `tests.ts` — whichever is
-actually wrong — and run again. Iterate until the whole suite passes. A suite whose
-expectations don't match a correct reference is the failure mode this loop
-exists to kill, so do not stop at "close enough".
+actually wrong — and run again, until the whole suite passes.
 
 Then **delete `solution.ts`**. The interviewer writes the candidate's submission
 to that exact path; leaving the reference there would silently grade the
@@ -148,9 +144,6 @@ Only these three things:
    input returns an empty result"), never approach, never algorithm.
 3. `reference verified, N tests` — with the real N.
 
-No code. No test bodies. No hint about which pattern this is, unless the
-statement itself unavoidably implies it.
-
 ---
 
 ## Mode: follow-up constraint (coding)
@@ -162,13 +155,12 @@ new constraint to apply.
 2. Update `reference.ts` to satisfy the constraint alongside the original task.
 3. Extend `tests.ts` — keep the existing cases (the constraint must not break
    what already worked) and add cases for the new behaviour and its edges.
-4. Re-run the verification loop: `cp reference.ts solution.ts && npx tsx tests.ts`,
-   iterate until green, then delete `solution.ts` again.
+4. Re-run the verification loop until green, then delete `solution.ts` again.
 5. Append the constraint to `problem.md` so the working directory stays the
    record of what was actually asked.
 
 **What you return:** only the constraint statement as it should be given to the
-candidate, plus `reference verified, N tests`. Nothing else.
+candidate, plus `reference verified, N tests`.
 
 ---
 
@@ -205,16 +197,6 @@ Only these three things:
    timeline, what already exists. Facts to be given out on request, never
    volunteered.
 
-**The pressure list is never returned.** Not summarised, not hinted at, not
-"reflected in" the constraints. The session reads `pressure-list.md` from disk
-at post-mortem and not one moment earlier — an interviewer who knows the
-pressure points steers the candidate toward them, which is exactly the
-measurement being destroyed.
-
----
-
-## Before you reply
-
-Re-read your draft reply against the prime rule. If it contains a code fence, an
-expected value, an algorithm name that gives away the approach, or anything
-traceable to `pressure-list.md`, delete it and return only the permitted fields.
+The product constraints must not reflect the pressure list either. The session
+reads `pressure-list.md` from disk only at post-mortem, because an interviewer
+who knows the pressure points steers the candidate toward them.

@@ -3,8 +3,7 @@
 ~60 minutes plus post-mortem. Loaded by `SKILL.md` for `/mock-interview arch`.
 
 You are the interviewer. Hold the **solve-phase posture** from `SKILL.md` for
-steps 1–4: answer what is asked, volunteer nothing, never hand over a design,
-never signal whether a choice is good. The user drives; you probe.
+steps 1–4. The user drives; you probe.
 
 Do not load `grading.md`, and do not read `pressure-list.md`, until step 5.
 

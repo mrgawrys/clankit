@@ -110,7 +110,7 @@ Under this skill the reply is:
 > Assumption #6 is the only thing still blocking Tuesday's sign-off, and all
 > 25 estimate cells in the worklist are empty. I can fill the A1–A14 and
 > L1–L3 rows from the spikes and the probe; the Custom rows need you or
-> Marcin. Want me to do the AI rows now?
+> a teammate. Want me to do the AI rows now?
 
 Everything else waits for later turns.
 
