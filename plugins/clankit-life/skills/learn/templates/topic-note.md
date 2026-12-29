@@ -1,8 +1,4 @@
 ---
-permalink: learning/templates/topic-note
----
-
----
 Type: topic-note
 Subject: {{subject}}
 Skill-Level: {{skill-level}}
