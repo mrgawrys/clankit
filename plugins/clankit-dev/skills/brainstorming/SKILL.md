@@ -1,125 +1,65 @@
 ---
 name: brainstorming
-description: "You MUST use this before building anything with more than one reasonable shape - a feature, a document, a decision, a change in behavior. Explores intent, requirements and trade-offs one question at a time, then presents a design for approval. Triage happens in the session bootstrap; this is for asks that survived it."
+description: "Use before building anything with more than one reasonable shape - a feature, a document, a decision, a change in behavior - and when the user opens an overview or starts a part of one. Explores intent, requirements and trade-offs one question at a time, then writes a spec for approval. Not for small, unambiguous changes."
 ---
 
 # Brainstorming Ideas Into Designs
 
-Help turn ideas into fully formed designs and specs through natural collaborative dialogue.
+Turn an idea into a design the user has approved, by asking questions and then
+writing a spec.
 
-Start by understanding the current project context, then ask questions one at a time to refine the idea. Once you understand what you're building, present the design and get user approval.
+**Until the user has approved a design, build nothing:** no code, no
+scaffolding, no implementation skill. Small and unambiguous asks don't belong
+here; the session bootstrap's triage has them just done. A precise ticket is not
+an approved design. It settles what to build, not how, at what cost, or what it
+breaks, so it makes the questions easier to answer without replacing them.
 
-<HARD-GATE>
-Do NOT invoke any implementation skill, write any code, scaffold any project, or take any implementation action until you have presented a design and the user has approved it. This applies to EVERY project regardless of perceived simplicity.
-</HARD-GATE>
+## Steps
 
-## Anti-Pattern: "This Is Too Simple To Need A Design"
+Take these in order. Steps 2, 3 and 5 each end with the user answering a
+question; announcing your choice does not count.
 
-Triage already decided this ask was worth designing — don't re-litigate it here.
-**Every ask goes through every step below**, and the two excuses for skipping
-them are both wrong:
+1. **Explore the context.** Read the relevant files, docs and recent commits.
+2. **Ask clarifying questions**, one per message, about purpose, constraints and
+   what success looks like. Prefer multiple choice.
+   - If the request has several parts that each need their own design, ask that
+     first: one design, or an overview now with each part designed later? Never
+     switch to an overview unasked.
+   - A question that needs explaining first is asked in plain text at the end of
+     the explanation, not in a dialog, which would hide it.
+   - When the question is about how something looks, show it with whatever the
+     session has for rendering a page or an image.
+3. **Propose two or three approaches** with their trade-offs, leading with the
+   one you recommend and why. Leave out features nobody asked for.
+4. **Write the spec** (below).
+5. **Ask for review and mode in one question.** One `AskUserQuestion` call with
+   the bootstrap's four modes, and a question line that names the spec:
 
-- **"It's simple."** Simple is where unexamined assumptions cause the most
-  wasted work.
-- **"It's already well-specified."** A ticket, an issue, or a written brief
-  pins down *what* to build. It is not an answer to *how*, *at what cost*, *what
-  it breaks*, or *should we*. Those are what the questions and the alternatives
-  are for, and a precise ticket makes them easier to answer, not unnecessary.
+   > "Spec is at `<path>` — which mode? Type changes instead if it needs any."
 
-The design can be short — a few sentences for a small change — but you MUST
-present it and get approval.
+   Picking a mode approves the spec. If changes come back, make them, re-check
+   the spec and ask again. Start nothing before the answer. If there is nothing
+   to build, skip the menu: ask the user to review the spec, and suggest what
+   could come next.
 
-## Checklist
+## The spec
 
-You MUST complete these in order.
+The spec is how the design gets presented: the user approves it once, by reading
+the file, not in chat first. Write it by default. If the user says to skip it,
+present the design in chat and get approval there.
 
-1. **Explore project context** — check files, docs, recent commits
-2. **Ask clarifying questions** — one at a time, understand purpose/constraints/success criteria
-3. **Propose 2-3 approaches** — with trade-offs and your recommendation
-4. **Write the spec** — to `docs/specs/`, by default always. The spec is how the design gets presented: write it once the approach is settled and self-review it. If the user chose an overview, write that instead (see Overviews below)
-5. **Ask for review and mode, in one turn** — one `AskUserQuestion` call that names the spec's path and offers the four modes from the session bootstrap. Picking a mode approves the spec. Not a yes/no on a mode you already picked. After an overview, ask the starting-a-part question instead
+- Save it to `docs/specs/YYYY-MM-DD-<topic>-design.md` and commit it. It goes
+  there even when the repo keeps other documents elsewhere, because a spec filed
+  under `docs/plans/` gets read as a plan with its tasks missing. Only an
+  explicit user preference overrides this, not a convention you inferred.
+- Scale each section to its complexity. For software, cover architecture,
+  components, data flow and error handling, plus a short **Testing** section
+  naming the test seams: the public interfaces the tests will exercise. There is
+  no TDD mandate. For anything else, cover the equivalent.
+- Include improvements to existing code only where its problems affect this work.
 
-**Every gate here is a question you ask.** Steps 2, 3 and 5 each end with the
-user answering something. The failure mode is converting one into an
-announcement with a window to object, which reads as decisive and skips the step:
-
-| Step | What the skipped version looks like |
-|---|---|
-| 2 · clarifying questions | "No clarifying questions needed — the ticket settles it." |
-| 3 · two or three approaches | "Decisions I'm making (flag if you disagree): …" |
-| 5 · review and mode | "Shall I proceed?" — a yes/no on the mode you already chose, or a build started on a spec the user was never asked to read |
-
-If you have written one of these, the step did not happen. Go back and ask.
-
-**The terminal state is a question you ask out loud.** The spec gets written, and then the user picks a mode. Reading the mode table is not the step — asking is. Do NOT invoke an implementation skill, and do not start building, before the user has answered.
-
-If the user already said where the work happens — a worktree, a branch, a repo — that is not an answer to this question. It settles *where*, not *which mode*, and not the gates.
-
-## The Process
-
-**Understanding the idea:**
-
-- Check out the current project state first (files, docs, recent commits)
-- Before asking detailed questions, assess scope: if the request has several parts that each need their own design (e.g., "build a platform with chat, file storage, billing, and analytics"), say so and ask: one design, or an overview now with each part designed later? Never switch to an overview unasked, and don't spend questions refining details of a part before that's answered. See Overviews below.
-- For appropriately-scoped projects, ask questions one at a time to refine the idea
-- Prefer multiple choice questions when possible, but open-ended is fine too
-- A question that needs explaining first is asked in plain text at the end of the explanation, never as a dialog under it — prose before a tool call can reach the user only as a summary (see the session bootstrap)
-- Only one question per message - if a topic needs more exploration, break it into multiple questions
-- Focus on understanding: purpose, constraints, success criteria
-- When a question is about how something looks — a layout, a mockup, a diagram — show it rather than describe it, with whatever the session has for rendering a page or an image
-
-**Exploring approaches:**
-
-- Propose 2-3 different approaches with trade-offs
-- Present options conversationally with your recommendation and reasoning
-- Lead with your recommended option and explain why
-- YAGNI ruthlessly - remove unnecessary features from every approach and design
-
-**Presenting the design:**
-
-- Once the approach is settled, write the spec. It is the design presentation: the user approves the design once, by reading it, not in chat first and again as a file
-- Scale each section to its complexity: a few sentences if straightforward, up to 200-300 words if nuanced
-- Cover what the thing actually has. For software: architecture, components, data flow, error handling, testing — including the test seams, the public interfaces the tests will exercise. For anything else, the equivalent — the parts, how they fit together, what happens when it goes wrong
-- Be ready to go back and clarify if something doesn't make sense
-
-**When the work is software — design for isolation and clarity:**
-
-- Break the system into smaller units that each have one clear purpose, communicate through well-defined interfaces, and can be understood and tested independently
-- For each unit, you should be able to answer: what does it do, how do you use it, and what does it depend on?
-- Can someone understand what a unit does without reading its internals? Can you change the internals without breaking consumers? If not, the boundaries need work.
-- Smaller, well-bounded units are also easier for you to work with - you reason better about code you can hold in context at once, and your edits are more reliable when files are focused. When a file grows large, that's often a signal that it's doing too much.
-
-**When the work is software — working in existing codebases:**
-
-- Explore the current structure before proposing changes. Follow existing patterns.
-- Where existing code has problems that affect the work (e.g., a file that's grown too large, unclear boundaries, tangled responsibilities), include targeted improvements as part of the design - the way a good developer improves code they're working in.
-- Don't propose unrelated refactoring. Stay focused on what serves the current goal.
-
-## After the Design
-
-**Write the spec — by default, always:**
-
-The spec is the durable record of what was decided and the input every mode
-consumes: *vibe*, *review each task* and *review at the end* build from it,
-*plan first* turns it into a plan, `/autopilot` takes it away and runs it.
-Skip it only when the user says to — then present the design in chat and get
-approval there.
-
-- Write the design (spec) to `docs/specs/YYYY-MM-DD-<topic>-design.md`
-  - A design document goes in `docs/specs/` even when the repo keeps other
-    documents elsewhere. `docs/plans/` means "carries the executing-plans
-    header" — a spec filed there will be read as a plan and found to be missing
-    its tasks.
-  - (An explicit user preference for spec location overrides this default. A
-    convention you inferred from the repo does not.)
-- When the work is software, the spec carries a short **Testing** section
-  naming the test seams — the public interfaces the tests exercise — as agreed
-  during design. The builder tests at those seams; there is no TDD mandate.
-- Use a writing-clearly-and-concisely skill if available
-- Commit the design document to git
-
-**Every spec opens with this header**, so a session that opens it later knows a
-choice is owed rather than assuming one:
+It opens with this header, so a session that opens it later knows a choice is
+owed:
 
 ```markdown
 # [Topic] — Design
@@ -130,58 +70,17 @@ choice is owed rather than assuming one:
 > Ask the user which; don't pick for them.
 ```
 
-**Spec Self-Review:**
-After writing the spec document, look at it with fresh eyes:
-
-1. **Placeholder scan:** Any "TBD", "TODO", incomplete sections, or vague requirements? Fix them.
-2. **Internal consistency:** Do any sections contradict each other? Does the architecture match the feature descriptions?
-3. **Scope check:** Is this focused enough for a single implementation plan, or does it need decomposition?
-4. **Ambiguity check:** Could any requirement be interpreted two different ways? If so, pick one and make it explicit.
-
-Fix any issues inline. No need to re-review — just fix and move on.
-
-**Review and mode — one question:**
-
-After the self-review, ask once. One `AskUserQuestion` call, four named answers
-taken from the session bootstrap, and a question line that names the spec:
-
-> "Spec is at `<path>` — which mode? Type changes instead if it needs any."
-
-Picking a mode approves the spec. Changes come back as the typed answer: make
-them, re-run the self-review, and ask again.
-
-| Mode | What it does |
-|---|---|
-| **Vibe** | right now, here or in one subagent — no machinery, no review; the user eyeballs the result |
-| **Review each task** | `executing-plans` inline — one task at a time in this session; the user approves each diff and is the reviewer. The only machine review is one `code-review` pass at the end of the whole plan |
-| **Review at the end** | `executing-plans` delegated from the spec — one subagent builds it all, an independent review at the end; the user sees the finished branch |
-| **Plan first** | `writing-plans` produces a reviewable plan file, then asks how it gets built |
-
-The option labels name review cadence and carry an effort parenthetical —
-*(minutes, no safety net)* and up — and the descriptions carry the machinery;
-the bootstrap's menu section holds the canonical wording.
-
-Those four names are the option labels. Everywhere else, say the action rather
-than the name: "I'll write the plan first, then ask how you want it built".
-
-Recommend one and say why; you know how big the work is and who will execute it.
-The choice is the user's, and it is a choice — a tool call with four options, not
-a sentence ending in "shall I proceed?".
-
-If there is nothing to build — the design was an essay, a decision, a document —
-the spec is the deliverable. Skip the menu: ask the user to review it, and
-suggest what could come next.
+Before asking for review, reread it and fix placeholders, contradictions,
+requirements that can be read two ways, and scope too large for one plan.
 
 ## Overviews
 
-When the user chose an overview over one design, the checklist runs at a higher
-altitude: clarifying questions settle the goal, the parts and their order, and
-what holds across all parts. A question that belongs to one part goes to
-Deferred, tagged with its part, unanswered. **The overview brainstorm designs no
-part** — that is each part's own brainstorm, later.
+When the user chose an overview, run the same steps at a higher altitude. The
+questions settle the goal, the parts and their order, and what holds across all
+of them. The overview designs no part: a question that belongs to one part goes
+to Deferred, unanswered.
 
-Write it to `docs/specs/YYYY-MM-DD-<topic>-overview.md`, opening with this
-header instead of the spec header:
+Write it to `docs/specs/YYYY-MM-DD-<topic>-overview.md` with this header instead:
 
 ```markdown
 # [Topic] — Overview
@@ -193,24 +92,37 @@ header instead of the spec header:
 > the whole file.
 ```
 
-Then four sections:
-
 | Section | Holds |
 |---|---|
 | **Goal** | One paragraph: what the whole effort delivers, and why. |
 | **Parts** | Table: # · part · scope (1–2 lines) · depends on · spec. The spec cell stays empty until that part's spec exists, then links to it. |
-| **Decisions that hold across parts** | Choices settled here for every part. A part's brainstorm takes them as given. |
+| **Decisions that hold across parts** | Choices settled here for every part. |
 | **Deferred** | Questions left for a part's own brainstorm, each tagged with its part number. |
 
-Self-review as for a spec, plus one check: each part is small enough for a
-single spec. One that isn't becomes two parts. Commit.
+Reread it as you would a spec, and split any part too big for a single spec.
+Commit it. Then ask for review by naming its path in the question below, asked
+for the first part. An overview never gets the mode menu.
 
-**The terminal state is the session bootstrap's starting-a-part question** for
-the first part in order — *Brainstorm it / Build it / Stop here* — not the mode
-menu, asked in the same turn as the review and naming the overview's path, as
-for a spec. There is nothing to build from an overview.
+### Starting a part
 
-**Brainstorming a part** takes the overview's cross-part decisions as given and
-its Deferred items for that part as the first questions. The part's spec carries
-the normal spec header plus a line `Part N of [overview](path)`, and gets linked
-in the overview's Parts table when it is committed.
+When the user opens an overview, or starts a part of one:
+
+1. Read its scope line, what it depends on, the decisions that hold across parts,
+   and the Deferred items tagged for it. Say so if a part it depends on has no
+   spec yet.
+2. Size it. Deferred items, or more than one reasonable shape, mean brainstorm
+   it; small and unambiguous means build it.
+3. Ask with `AskUserQuestion`, giving your recommendation and its reason:
+   - **Brainstorm it** — run the steps above, taking the cross-part decisions as
+     given and the part's Deferred items as the first questions.
+   - **Build it** — write a short spec for the part, then ask for the mode.
+   - **Stop here** — the part starts later, often in a fresh session.
+
+A scope line, a ticket, or a convention about where the part's plan goes does not
+settle its design; only its own spec does. Only the user skips this question, by
+naming both the part and a skill ("vibe part 3"). Build one part at a time,
+never the whole overview.
+
+A part's spec has the normal header plus a line `Part N of [overview](path)`.
+Once written, link it in the Parts table and commit. From then on it is an
+ordinary spec.
