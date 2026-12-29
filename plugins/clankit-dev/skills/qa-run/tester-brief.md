@@ -61,8 +61,10 @@ tested.
 1. **This is `<the local/disposable environment>`**, already confirmed as safe to
    write to. You should see `<the marker that proves it>`. If you don't, stop —
    that's a bounce, not something to reason past.
-2. **Never create an account.** Use the seeded ones above. If a scenario seems to
-   need a new one, mark it blocked and move on.
+2. **Accounts: `<"you may create test accounts" if this is a local environment;
+   "never create an account" if it is anything else>`.** Prefer the seeded ones
+   above. List any account you create in what you return. If a scenario needs one
+   you may not create, mark it blocked and move on.
 3. **Viewport screenshots only** — `<width>×<height>`, no full-page, no retina.
    The report gets committed; keep the run small.
 4. **Collect screenshots into `<run-dir>/screens/` as `<scenario-id>-<slug>.png`**

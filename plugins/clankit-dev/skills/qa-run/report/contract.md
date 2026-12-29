@@ -111,7 +111,7 @@ not a filing system.
 |---|---|---|
 | `run.verdict` | raw HTML | **Not escaped.** A short paragraph somebody reads and stops: what happened, then the one or two things that matter. The tallies sit under it, so it needn't repeat counts. |
 | `run.verdictTone` | `ok` `warn` `fail` | Colours the verdict box. |
-| `run.groundTruth` | fact + source | What was resolved in step 2, and where each fact came from. A fact with no source is a guess. |
+| `run.groundTruth` | fact + source | What was resolved in step 3, and where each fact came from. A fact with no source is a guess. |
 | `sections[].intro` | raw HTML | **Not escaped** — your prose, with markup. `<p class="lede">` styles the standfirst. |
 | `sections[].scenarios` | scenario ids | The rows under that section, in that order. |
 | `sections[].group` | free text | Optional. Consecutive sections with the same group share one heading in the page and in the contents rail. Default *What was tested*; use another name for sections that aren't test coverage, e.g. *After the run* for a cleanup section. |
