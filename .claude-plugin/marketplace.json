@@ -13,7 +13,7 @@
     },
     {
       "name": "clankit-life",
-      "description": "Personal-life skills: learn, writing-companion",
+      "description": "Personal-life skills: learn, writing-companion, mock-interview, compress-text, one-at-a-time, bake",
       "source": "./plugins/clankit-life",
       "category": "productivity"
     },
