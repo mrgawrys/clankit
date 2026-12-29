@@ -38,8 +38,13 @@ fi
 cat <<EOF
 
 Done. Next, inside Claude Code:
-  /plugin marketplace add $KIT_DIR
+  /plugin marketplace add mrgawrys/clankit
   /plugin install clankit-dev@clankit
-  /plugin install clankit-life@clankit
-  /plugin install tomito@clankit        # optional: macOS + the Tomito app
+  /plugin install clankit-life@clankit   # optional: personal-life skills
+  /plugin install tomito@clankit         # optional: macOS + the Tomito app
+  /plugin install mermaid-pane@clankit   # optional: needs mmdc; chafa inside Zellij
+
+Only if this checkout is the clone you edit, add it as the marketplace instead.
+Edits then go live on save, but it never updates from GitHub:
+  /plugin marketplace add $KIT_DIR
 EOF
