@@ -94,19 +94,18 @@ when work on it starts.
 
 | Skill | Purpose |
 |-------|---------|
-| `systematic-debugging` | For any bug or test failure, before proposing a fix |
 | `receiving-code-review` | Verify review feedback on its merits instead of implementing it on reflex |
 | `why` | "Why didn't you follow my rule?" gets an evidence-ranked causal analysis instead of an apology |
-| `writing-skills` | Creating, editing, and verifying skills |
-| `writing-clearly-and-concisely` | Strunk-style prose rules for anything humans read — adapted from [obra/the-elements-of-style](https://github.com/obra/the-elements-of-style) (public domain) |
 
 **Tools**
 
 | Skill | Purpose |
 |-------|---------|
+| `create-pr` | Opens a draft PR: composes the body, decides which visuals the diff earns, and uploads them with nothing committed to the branch |
 | `my-prs` | All open PRs you authored with real status (CI, reviews, conflicts, recent comments) → what-to-tackle-first recommendation |
 | `visualize-code` | Modules and their dependencies as an interactive diagram — a PR, a plan, or a named subsystem |
 | `screenshot` | Capture web pages via Playwright MCP, interactively driven |
+| `qa-run` | A hands-on QA pass on a branch: planned scenarios, a subagent driving the real app, an illustrated HTML report. Costs a full run |
 
 The plugin also ships Bash observability hooks (slow-call reporting, a watchdog
 for calls that hang, context-usage reporting). Their dependencies and tunables
@@ -118,6 +117,10 @@ are in [`plugins/clankit-dev/README.md`](plugins/clankit-dev/README.md).
 |-------|---------|
 | `learn` | Adaptive learning companion with spaced repetition; notes + review queues under `.learn/` by default, paths overridable via project CLAUDE.md |
 | `writing-companion` | Listening-first journaling companion; surfaces connected notes using whatever search tools the project declares |
+| `mock-interview` | Simulated coding, architecture and Q&A interview rounds, graded harshly, with confidence tracked per pattern; hands the gaps it finds to `learn` |
+| `compress-text` | Prose read in glances — a meeting agenda, standup notes, runbook steps — cut to one line per item, background below a fold |
+| `one-at-a-time` | A mode, on request: one topic per reply, plain words, one ask, until you say "normal" |
+| `bake` | A mode for working stoned: few choices, no recommendations, plenty of riffing, and the work still gets done. Lasts across sessions until you say "normal", or 12 hours |
 
 ### tomito — the Tomito pomodoro, from Claude Code
 
@@ -165,13 +168,10 @@ separate dotfiles repo — `claude-accounts` there sets `CLAUDE_CONFIG_DIR` on
 - **`settings.json` is copy-once, not symlinked** — live settings accrue
   machine-specific state (granted permissions, hook wiring from installed
   tools). Fold anything worth keeping back into the template by hand.
-- **Neither plugin declares a `version`, deliberately.** Setting one pins the
+- **No plugin here declares a `version`, deliberately.** Setting one pins the
   plugin to that string: users then get changes only when it's bumped, and
   pushing commits alone does nothing. Omitting it falls back to the commit SHA,
   which is what makes `master` the release channel. Don't add one.
 - **`owner/repo` shorthand clones over SSH by default.** On a machine whose SSH
   key belongs to a different account than the one hosting this repo, set
   `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` to clone over HTTPS instead.
-- The bundled `elements-of-style.md` is public domain (Strunk, 1918, via
-  Project Gutenberg), adapted from
-  [obra/the-elements-of-style](https://github.com/obra/the-elements-of-style).
