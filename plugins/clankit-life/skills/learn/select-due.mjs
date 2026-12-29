@@ -29,7 +29,17 @@ if (!file) {
 const N = Number.isFinite(Number(nArg)) && nArg != null ? Number(nArg) : 5;
 const today = todayArg ?? new Date().toISOString().slice(0, 10);
 
-const lines = readFileSync(file, 'utf8').split('\n');
+let text;
+try {
+  text = readFileSync(file, 'utf8');
+} catch (err) {
+  if (err.code !== 'ENOENT') throw err;
+  // First run: the queue is only created once a session captures something.
+  console.error(`no review queue at ${file} yet: nothing due`);
+  console.log('DUE_TOTAL: 0\nSELECTED: 0\nREMAINING_AFTER: 0\n---');
+  process.exit(0);
+}
+const lines = text.split('\n');
 
 // Locate the table: the separator line (|---|---|...) sits just below the header.
 const sepIdx = lines.findIndex((l) => /^\s*\|[-\s|:]+\|\s*$/.test(l) && l.includes('---'));
