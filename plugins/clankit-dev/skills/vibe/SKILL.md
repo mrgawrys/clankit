@@ -1,6 +1,6 @@
 ---
 name: vibe
-description: "Use when the user wants something built right now with no process — quick and dirty, in this session or handed to a single subagent. Trigger on \"/vibe\", \"vibe it\", \"just build it\", \"quick and dirty\", or when the routing menu's vibe answer is picked. Builds straight from a spec, a plan, or a bare ask; commits as it goes; the user eyeballs the result."
+description: "Use when the user wants something built right now with no process — quick and dirty, in this session or handed to a single subagent. Trigger on \"/vibe\", \"vibe it\", \"just build it\", \"quick and dirty\", or when the routing menu's vibe answer is picked. Builds straight from a spec, a plan, or a bare ask."
 user_invocable: true
 ---
 
@@ -8,72 +8,39 @@ user_invocable: true
 
 Build it now and stop when it works.
 
-## First — here or in a subagent?
+## Here or in a subagent
 
-The context budget decides, and nobody is asked: the turn carries a
-`Context: X tokens used` line.
+If the turn carries a `Context: X tokens used` line past ~150K, hand the build to
+one subagent and say so in one line. Otherwise build here. Don't ask; a user who
+already said where has answered.
 
-- **Below ~150K** — build here.
-- **Past ~150K** — hand the build to one subagent. A window that full is
-  better spent steering than reading files. Say in one line that it went to a
-  subagent, and why.
-- **No such line in the turn** — build here.
+## The rules of the mode
 
-A user who already said where — "hand it off", "do it here" — has answered;
-follow that at any budget. This holds for every route into vibe — typed
-`/vibe`, "just build it", or the menu's vibe answer.
+- Work straight from the spec, the plan or the ask.
+- Handed an overview (`*-overview.md`), build one part, never all of it. If the
+  user named it ("vibe part 3"), build from that part's row and the decisions that
+  hold across parts. If not, ask which.
+- No plan workspace, no task list for approval, no dispatched reviews.
+- Commit at each working step; the commits are the only trail this mode leaves.
+- Verify the cheapest honest way: run the thing, or the tests the change touches.
+  Write new tests only where the repo's conventions clearly expect them.
+- Repo rules still bind. A migration gate or a formatter rule is not process to
+  skip.
+- Stop only when genuinely blocked, or done.
 
-## What this means
+## If it is handed off
 
-- Work straight from whatever you hold — a spec, a plan, or the ask itself.
-  Enough is decided to start; start.
-- **Handed an overview** (`*-overview.md`), build one part, never all of it.
-  Named ("vibe part 3") → build it from that part's row and the decisions that
-  hold across parts, no further question. Not named → ask which.
-- **No machinery.** No plan workspace, no derived task list shown for
-  approval, no dispatched reviews. The user reviews by
-  looking at the result. A handoff is one subagent doing all of the above work,
-  not a loop; it buys context, not safety.
-- **Commit as you go.** Small commits at each working step; they are the only
-  trail this mode leaves.
-- Verify the cheapest honest way: run the thing, or run the tests the change
-  touches. Write new tests only where the repo's conventions clearly expect
-  them — this mode skips process, not correctness.
-- Repo rules still bind. CLAUDE.md outranks skills; a migration gate or a
-  formatter rule is not process to skip. Quick and dirty is exactly the mood
-  that talks itself past those — don't.
-- Don't stop to ask "should I continue". Stop only when genuinely blocked, or
-  done.
+Dispatch one subagent, once, on the session's model unless the user named
+another. Its brief carries the spec or plan path (or the ask written out in full),
+the repo path, and "The rules of the mode" verbatim. It works in the current
+workspace, not a worktree. Relay its report without re-reading the diff.
 
-## If it was handed off
-
-One subagent, dispatched once, on the session's model unless the user named
-another. Its brief carries:
-
-- the spec or plan path if one exists — otherwise the ask, written out in full,
-  since the subagent cannot see this conversation
-- the repo path; it works in the **current workspace**, not a worktree. Only the
-  reading moves elsewhere, not the files.
-- everything under "What this means" above, verbatim. Those rules are the mode;
-  the subagent is running the mode, so it needs them.
-
-Relay its report. Do not re-read the diff to summarize it — that is the context
-burn the handoff existed to avoid.
-
-**A handed-off vibe is still an un-reviewed build.** The subagent wrote the code
-and nobody checked it. If it dies halfway there are commits and no map. That is
-the deal vibe already offers inline; a handoff changes whose context does the
-work, not what safety the mode provides. Never sell it as a lighter *review at
-the end*.
+The build is still un-reviewed; never present it as a lighter *review at the end*.
 
 ## Finish
 
-Report what was built, how you verified it, and what to look at — a command to
-run, a page to open, a diff to skim. Nothing else survives this mode, so the
-report is all the user gets.
+Report what was built, how you verified it, and what to look at: a command to run,
+a page to open, a diff to skim.
 
-## Not for
-
-Work someone else picks up later (nothing durable is written — that's the
-point), or changes that deserve a reviewer that didn't write them. Those take a
-heavier mode; say so instead of vibing them.
+If the work is for someone else to pick up later, or deserves a reviewer that
+didn't write it, say that a heavier mode fits better instead of vibing it.
