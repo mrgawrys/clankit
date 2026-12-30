@@ -15,8 +15,8 @@ Reasoning out loud only.
 **A small mock interview, not a questionnaire.** Hold the **solve-phase posture**
 from `SKILL.md` while asking, follow-ups and nudges included, and teach nothing
 until the last question is closed. Then the posture flips and the user gets full
-feedback. `grading.md` is not loaded: this session assigns confidence levels, not
-outcome grades.
+feedback. `grading.md` is not loaded: this session assigns confidence levels and
+interview verdicts, not outcome grades.
 
 This is the only session file that reads `curriculum.md` in full.
 
@@ -102,22 +102,21 @@ and still gets written.
 
 For each unit asked about, update its row in place:
 
-- `confidence` — `weak` · `shaky` · `solid`. A question the user declined
+- `confidence` — per the levels in `SKILL.md`. A question the user declined
   leaves its row untouched, so the unit stays unassessed.
   `solid` needs the trigger signal *and* the invariant (or, for a Q&A area or an
   architecture domain, the mechanism and not just the name). Recognising the
   name alone is `weak`. Reaching it through follow-ups still counts as `solid`;
-  needing the nudge caps the unit at `shaky`. Grade strictly: an inflated map stops serving the unit,
-  and the gap survives.
+  needing the nudge caps the unit at `good`. Grade strictly: an inflated map stops
+  serving the unit, and the gap survives.
 - `last-seen` — today.
 - `note` — one line of what the answer actually showed, specific enough to be
   useful in three weeks. "Names the pattern, can't state the invariant" beats
   "shaky on this".
 
-Append one row to `<state dir>/interview-log.md`: round `assess`, the area and
-units covered in `problem`, the shape of the result in `what went wrong`. `unit`
-and `outcome` are both `—`, per the assessment carve-out in `SKILL.md`'s log
-schema.
+Append one row per unit to `<state dir>/interview-log.md`: round `assess`, the
+question in `problem`, its verdict, the confidence move (`unknown → good`), and
+the main gap in `what went wrong`. `outcome` is `—`.
 
 ## 5. Feedback and close
 
@@ -126,7 +125,8 @@ asked, example answers included. Then close briefly:
 
 - **Progress** — "14 of 38 units mapped", and which area is now complete, if
   one is.
-- **Today's units** — one line each: the confidence and what was missing.
+- **Today's units** — one line each: the verdict and what decided it, the
+  confidence, and what was missing.
 - **What's next** — the next unassessed area, and one real round worth doing on
   a weak unit found today. Both are options for the next `/mock-interview`, not
   a schedule.

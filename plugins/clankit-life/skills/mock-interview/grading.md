@@ -61,13 +61,16 @@ What belongs here is what a grade does to the unit's confidence:
 
 | Grade | Confidence update in `interview-map.md` |
 |-------|------------------------------------------|
-| `clean` | Move up one level (`shaky` → `solid`); a unit already `solid` stays `solid`. |
-| `slow` | Hold the current level, and record the time cost in the note — correctness without speed is not yet `solid`. |
-| `hinted` | Drop to `shaky` if it was `solid`; otherwise hold. The nudge is what the grade records. |
+| `clean` | `weak` → `good`; anything higher → `solid`. |
+| `slow` | Raise to `good` if below it, otherwise hold, and record the time cost in the note — correctness without speed is not yet `solid`. |
+| `hinted` | Up one level, no higher than `good`; `solid` drops to `good`. |
 | `failed` | Drop one level, floor `weak`. A `weak` unit that fails stays `weak` — with a sharper note. |
 
 `unknown` is a starting state only: any graded session moves the unit off it,
 to the level the round actually demonstrated.
+
+Give the **interview verdict** next to the grade, per `SKILL.md`. The grade says
+what to practise; the verdict says how the answer would have landed.
 
 ---
 

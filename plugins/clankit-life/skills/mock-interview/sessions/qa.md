@@ -86,7 +86,8 @@ Close the round explicitly, in one line.
    or `failed`. `slow` keeps its usual meaning, correct but over the budget; in
    a verbal round the budget is spent in words, so it shows up as rambling
    toward the answer — circling the topic for minutes before landing on it.
-   `hinted` means only after your follow-ups walked them to it.
+   `hinted` means only after your follow-ups walked them to it. Add the interview
+   verdict per area.
 3. **Give the full feedback** from `SKILL.md`'s post-mortem posture, with an
    example answer per question. **Then teach**, in `learn`'s Phase 3 rhythm — now, all at once, for
    everything held back during step 3. Prioritise: the studied topics that

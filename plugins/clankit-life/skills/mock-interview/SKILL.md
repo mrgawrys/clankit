@@ -178,32 +178,63 @@ One row per curriculum unit. Read by the opening flow to propose sessions.
 
 - `unit` — the curriculum unit's name, verbatim from `curriculum.md`.
 - `kind` — one of `pattern` · `theme` · `arch-domain` · `qa-area`.
-- `confidence` — one of `unknown` · `weak` · `shaky` · `solid`.
+- `confidence` — one of `unknown` · `weak` · `shaky` · `good` · `solid`, defined
+  below.
 - `last-seen` — ISO date (YYYY-MM-DD) the unit last came up in a session, or `—`
   if never.
 - `note` — one line on the current state of it ("recognises the trigger, botches
   the boundary conditions").
 
+### Confidence levels
+
+What the unit is known to stand on. Strict, because it decides what gets
+practised next.
+
+| Level | Means |
+|-------|-------|
+| `weak` | Recognised the idea, but the main mechanism was missing or wrong |
+| `shaky` | The core works, but a gap would force a redesign, or the nudge didn't land |
+| `good` | Right approach with its reasoning; needed the nudge, or left gaps that fit in without a redesign |
+| `solid` | Right approach, why it works, and its main failure cases, with no nudge. Follow-up questions don't count against it |
+
+### Interview verdict
+
+Every graded answer also gets a verdict: `pass` · `borderline` · `no`. It answers
+a different question from confidence: would this answer have got a yes from a
+real interviewer? Judge it separately, and let the two disagree.
+
+- **Reasoning counts as much as coverage**: a clear line of thought, stated
+  assumptions, trade-offs weighed out loud, an honest "I don't know X, so I'd
+  treat it as Y", and how they used a follow-up.
+- Needing a hint is normal in an interview and doesn't rule out a `pass`.
+- Say in one line what decided it, naming the reasoning you saw. Present it as an
+  estimate.
+
 ### `interview-log.md`
 
 Append-only. One row per session-and-unit.
 
-| date | round | unit | problem | outcome | time | what went wrong |
-|------|-------|------|---------|---------|------|-----------------|
+| date | round | unit | problem | outcome | verdict | confidence | time | what went wrong |
+|------|-------|------|---------|---------|---------|------------|------|-----------------|
 
 - `date` — ISO date (YYYY-MM-DD).
 - `round` — one of `code` · `arch` · `qa` · `assess`.
 - `unit` — the unit exercised, matching a `unit` in the map.
 - `problem` — a one-line summary of the problem or scenario served.
 - `outcome` — one of the four grades below.
+- `verdict` — `pass`, `borderline`, or `no`.
+- `confidence` — the move this session made, `shaky → good`; `good → good` when it
+  held.
 - `time` — elapsed wall-clock for the round, e.g. `38m`.
 - `what went wrong` — one specific line. "Reached for a nested loop and never
   saw the window" is useful; "struggled a bit" is not. Write `—` for a clean
   round.
 
-An **`assess` row is the one exception** to `unit` and `outcome`: a sitting
-spans several units and assigns confidence levels rather than a grade, so it writes
-`—` in both columns.
+An **`assess` row** writes `—` in `outcome`: a sitting assigns confidence levels
+rather than a grade.
+
+A log written before `verdict` and `confidence` existed gets both columns added,
+with `—` in its old rows.
 
 ### Outcome grades
 
@@ -232,7 +263,11 @@ Every session ends by writing both files:
    for a unit that already has one.
 2. **Append to the log** — exactly one row per unit exercised, filled per the
    schema above.
-3. Write both even when the session ended early or badly. An abandoned round is
+3. **Show the movement** in the closing summary: per unit, the old and new
+   confidence, and anything the previous `note` listed as missing that came
+   unprompted this time. Read the old row before overwriting it. If nothing moved,
+   say so.
+4. Write both even when the session ended early or badly. An abandoned round is
    a data point: log it with the outcome it earned.
 
 ## Session scratchpad

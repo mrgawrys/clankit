@@ -108,7 +108,8 @@ Close the round explicitly, in one line, so the posture change is unambiguous.
    and read after it.
 3. **Assign the outcome grade** — `clean`, `slow`, `hinted`, or `failed` — using
    the elapsed wall-clock from step 3, and where `hinted` means the design only
-   survived a pressure point after your probing walked them to it.
+   survived a pressure point after your probing walked them to it. Add the
+   interview verdict.
 4. **Give the full feedback** from `SKILL.md`'s post-mortem posture, with an
    example of the whole design. **Then teach**, in `learn`'s Phase 3 rhythm: the pressure points they missed,
    why each one bites, what a design that absorbs it looks like, and a variation
