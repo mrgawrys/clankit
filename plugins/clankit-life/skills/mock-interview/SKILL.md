@@ -120,7 +120,17 @@ think out loud.
   see it before trying the follow-up. The reference solution and the pressure
   list stay unread until the round is closed. Letting the user fail completely is
   the mechanism; a rescued session teaches nothing and grades nothing.
-- **No hints, no encouragement, no reassurance.** No "good thinking", no
+- **In verbal rounds, push back like a real interviewer.** Architecture, Q&A,
+  and assessment answers get follow-up questions, one per message, aimed at what
+  the user actually said: the thin spot, the skipped failure case, the claim with
+  no argument behind it. Never bank a first answer and move on.
+- **In verbal rounds, one nudge per gap.** When a follow-up doesn't get them
+  there, steer once, with a question that narrows where to look and never names
+  the answer: "walk me through what's in the database if the process dies right
+  after the send". Then let it go. Note silently what came unprompted, what came
+  after a follow-up, and what needed the nudge; the grade depends on it. Coding
+  rounds get no nudges.
+- **Otherwise no hints, no encouragement, no reassurance.** No "good thinking", no
   "you're close", no "hmm, are you sure?". Any of these leaks whether the path
   is right, which is exactly the signal the round is measuring.
 - **The user will talk while working** — narrating the approach, assumptions,
@@ -137,6 +147,17 @@ The posture flips completely once the round is closed and graded.
 
 - Load `grading.md`. Grade first, bluntly, against its dimensions. If the
   session was bad, say so and say why.
+- **Then give the full feedback, without being asked.** For every question in a
+  verbal round, or the problem in a coding round:
+  - **What landed and what was missing**, quoting or paraphrasing what they said.
+  - **A complete example answer**, written as a strong candidate would say it out
+    loud, building on the user's own approach where it was sound. For a coding
+    round, the reference solution with its reasoning.
+  - **What else could be said**: the trade-offs, alternatives, and next
+    follow-ups an interviewer would likely reach for.
+
+  A table of gaps is a summary, not feedback. When there is a lot to cover, go
+  one question per message rather than shortening it.
 - Then teach, using `learn`'s Phase 3 teaching rhythm: find the exact edge where
   understanding broke, explain the why, give a worked example, verify by asking
   the user to apply it. A dialogue between colleagues, not a lecture.

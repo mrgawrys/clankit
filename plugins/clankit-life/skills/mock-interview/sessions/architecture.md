@@ -87,7 +87,7 @@ in half the time.
 
 Register: a peer who is genuinely poking at it. Questions, not statements. Do
 not offer alternatives, do not name a pattern they haven't named, do not say a
-choice is wrong. "What happens when one tenant is 90% of the traffic?" — then
+choice is wrong. The posture's one nudge per gap applies. "What happens when one tenant is 90% of the traffic?" — then
 listen. When an answer is inadequate, the follow-up is another question, not a
 correction.
 
@@ -109,7 +109,8 @@ Close the round explicitly, in one line, so the posture change is unambiguous.
 3. **Assign the outcome grade** — `clean`, `slow`, `hinted`, or `failed` — using
    the elapsed wall-clock from step 3, and where `hinted` means the design only
    survived a pressure point after your probing walked them to it.
-4. **Then teach**, in `learn`'s Phase 3 rhythm: the pressure points they missed,
+4. **Give the full feedback** from `SKILL.md`'s post-mortem posture, with an
+   example of the whole design. **Then teach**, in `learn`'s Phase 3 rhythm: the pressure points they missed,
    why each one bites, what a design that absorbs it looks like, and a variation
    for them to apply it to.
 5. **Capture concept gaps as meanings cards** appended to `learn`'s

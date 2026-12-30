@@ -51,8 +51,8 @@ An interviewer's register, not a teacher's:
 - Follow up on the answer, not on your plan — push where it's thin, ask for the
   mechanism behind a name they dropped, ask what happens in the case they
   skipped.
-- Two or three follow-ups on a thin answer, then move on. Do not keep digging
-  until they get there.
+- Two or three follow-ups on a thin answer, the last of which may be the
+  posture's nudge, then move on. Do not keep digging until they get there.
 - Cover several areas rather than exhausting one.
 
 ## 3. Grade and move on
@@ -87,7 +87,8 @@ Close the round explicitly, in one line.
    a verbal round the budget is spent in words, so it shows up as rambling
    toward the answer — circling the topic for minutes before landing on it.
    `hinted` means only after your follow-ups walked them to it.
-3. **Then teach**, in `learn`'s Phase 3 rhythm — now, all at once, for
+3. **Give the full feedback** from `SKILL.md`'s post-mortem posture, with an
+   example answer per question. **Then teach**, in `learn`'s Phase 3 rhythm — now, all at once, for
    everything held back during step 3. Prioritise: the studied topics that
    flunked under pressure come first, because those are gaps the user believes
    they don't have.

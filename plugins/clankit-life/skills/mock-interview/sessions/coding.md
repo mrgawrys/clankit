@@ -166,7 +166,8 @@ unambiguous to the user.
    verbalisation quality across steps 3–7. Blunt, no praise opener.
 2. **Assign the outcome grade** — `clean`, `slow`, `hinted`, or `failed` — using
    the elapsed wall-clock from step 5.
-3. **Then teach.** Switch to `learn`'s Phase 3 rhythm: find the exact edge where
+3. **Give the full feedback** from `SKILL.md`'s post-mortem posture. **Then
+   teach.** Switch to `learn`'s Phase 3 rhythm: find the exact edge where
    understanding broke, explain why, show it applied, verify by asking the user
    to apply it to a variation. Everything held back since step 2 comes out here,
    including the reference approach.

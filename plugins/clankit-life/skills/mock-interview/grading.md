@@ -96,8 +96,9 @@ clumsy and passes everything is correct.
 
 ## After the grade
 
-Deliver the grade first, in full. Then switch posture to teacher — `learn`'s
-Phase 3 rhythm — and use everything held back during the round:
+Deliver the grade first, in full, then the full feedback `SKILL.md`'s post-mortem
+posture asks for, example answers included. Then teach, in `learn`'s Phase 3
+rhythm, on the gaps that matter most:
 
 1. Find the exact edge where understanding broke, by asking, not by asserting.
 2. Explain the why, not just the what.
